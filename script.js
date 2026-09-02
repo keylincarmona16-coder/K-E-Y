@@ -84,8 +84,16 @@ $('#closeModal').addEventListener('click', () => $('#checkoutModal').hidden = tr
 $('#checkoutForm').addEventListener('submit', (event) => { event.preventDefault(); $('#checkoutModal').hidden = true; toggleCart(false); cart = []; renderCart(); showToast('Pedido recibido. Gracias por elegir K-E-Y.'); event.target.reset(); });
 $('#newsletterForm').addEventListener('submit', (event) => { event.preventDefault(); $('#newsletterMessage').textContent = 'Listo. Revisa tu bandeja de entrada.'; event.target.reset(); });
 $('#wishlistToggle').addEventListener('click', () => { activeCategory = 'all'; query = ''; $('#searchInput').value = ''; favoritesOnly = !favoritesOnly; renderProducts(); showToast(favoritesOnly ? 'Mostrando favoritos' : 'Mostrando todo'); });
-$('#menuToggle').addEventListener('click', () => { const menu = document.querySelector('.main-nav'); const toggle = $('#menuToggle'); const open = menu.classList.toggle('mobile-open'); toggle.classList.toggle('active', open); toggle.setAttribute('aria-expanded', String(open)); });
-document.querySelectorAll('.main-nav a').forEach((link) => link.addEventListener('click', () => { document.querySelector('.main-nav').classList.remove('mobile-open'); $('#menuToggle').classList.remove('active'); $('#menuToggle').setAttribute('aria-expanded', 'false'); }));
+const sideMenu = $('#sideMenu');
+const menuOverlay = $('#menuOverlay');
+const closeSideMenu = () => { sideMenu.classList.remove('open'); menuOverlay.classList.remove('visible'); sideMenu.setAttribute('aria-hidden', 'true'); $('#menuToggle').classList.remove('active'); $('#menuToggle').setAttribute('aria-expanded', 'false'); };
+$('#menuToggle').addEventListener('click', () => { const open = sideMenu.classList.toggle('open'); menuOverlay.classList.toggle('visible', open); sideMenu.setAttribute('aria-hidden', String(!open)); $('#menuToggle').classList.toggle('active', open); $('#menuToggle').setAttribute('aria-expanded', String(open)); });
+$('#closeMenu').addEventListener('click', closeSideMenu); menuOverlay.addEventListener('click', closeSideMenu);
+document.querySelectorAll('.side-menu a').forEach((link) => link.addEventListener('click', closeSideMenu));
+$('#menuAccount').addEventListener('click', () => { closeSideMenu(); $('#accountToggle').click(); });
+$('#menuFavorites').addEventListener('click', () => { closeSideMenu(); $('#wishlistToggle').click(); });
+document.querySelectorAll('[data-category-link]').forEach((card) => card.addEventListener('click', () => { activeCategory = card.dataset.categoryLink; document.querySelectorAll('#filterTabs button').forEach((tab) => tab.classList.toggle('active', tab.dataset.category === activeCategory)); renderProducts(); document.querySelector('#shop').scrollIntoView({ behavior: 'smooth' }); }));
+document.addEventListener('keydown', (event) => { if (event.key !== 'Escape') return; closeSideMenu(); document.querySelector('#cartDrawer').classList.remove('open'); document.querySelector('#overlay').classList.remove('visible'); document.querySelector('#checkoutModal').hidden = true; document.querySelector('.account-modal')?.setAttribute('hidden', ''); document.querySelector('.admin-access-modal')?.setAttribute('hidden', ''); document.querySelector('.profile-popover')?.classList.remove('visible'); });
 $('#wishlistCount').textContent = wishlist.length;
 renderProducts();
 renderCart();
