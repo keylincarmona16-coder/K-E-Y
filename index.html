@@ -81,10 +81,10 @@
 
   <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden><div class="modal-box"><button class="close-button modal-close" id="closeModal" aria-label="Cerrar checkout">×</button><p class="eyebrow">Secure checkout / demo</p><h2 id="checkoutTitle">Casi esta.</h2><p class="modal-subtitle">Completa tus datos para simular el pedido. La conexion de pago queda lista para integrar Stripe o tu proveedor.</p><form id="checkoutForm"><label>Nombre completo<input name="name" required placeholder="Tu nombre"></label><label>Email<input name="email" type="email" required placeholder="tu@email.com"></label><label>Direccion de entrega<input name="address" required placeholder="Calle, ciudad, codigo postal"></label><button class="checkout-button" type="submit">Confirmar pedido <span>↗</span></button></form></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <div class="welcome-banner" id="welcomeBanner" role="status"><span class="welcome-mark">✦</span><div><small>WELCOME TO K-E-Y</small><strong id="welcomeMessage"></strong></div><button id="closeWelcome" aria-label="Cerrar bienvenida">×</button></div>
+  <div class="welcome-banner" id="welcomeBanner" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-hidden="true"><div class="welcome-card"><button id="closeWelcome" aria-label="Cerrar bienvenida">×</button><span class="welcome-logo">K-E-Y</span><small>MEN'S ESSENTIALS / 2026</small><h2 id="welcomeTitle">Bienvenido.</h2><p id="welcomeMessage"></p><button class="welcome-continue" id="welcomeContinue">Continuar a la tienda <span>↗</span></button></div></div>
   <script src="src/data/products.js"></script>
   <script src="src/config/supabase.js"></script>
   <script src="src/auth/auth.js?v=4"></script>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

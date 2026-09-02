@@ -52,7 +52,9 @@ function renderCart() {
   localStorage.setItem('key-cart', JSON.stringify(cart));
 }
 
-function toggleCart(open) { $('#cartDrawer').classList.toggle('open', open); $('#overlay').classList.toggle('visible', open); $('#cartDrawer').setAttribute('aria-hidden', String(!open)); }
+function closeAllPanels(except = '') { if (except !== 'cart') { $('#cartDrawer').classList.remove('open'); $('#overlay').classList.remove('visible'); } if (except !== 'menu' && typeof sideMenu !== 'undefined') closeSideMenu(); if (except !== 'welcome') { $('#welcomeBanner').classList.remove('show'); $('#welcomeBanner').setAttribute('aria-hidden', 'true'); } if (except !== 'checkout') $('#checkoutModal').hidden = true; document.querySelector('.account-modal')?.setAttribute('hidden', ''); document.querySelector('.admin-access-modal')?.setAttribute('hidden', ''); if (except !== 'profile') document.querySelector('.profile-popover')?.classList.remove('visible'); if (!['account', 'admin', 'profile', 'welcome'].includes(except)) document.body.classList.remove('modal-open'); }
+window.KEY_CLOSE_ALL_PANELS = closeAllPanels;
+function toggleCart(open) { if (open) closeAllPanels('cart'); $('#cartDrawer').classList.toggle('open', open); $('#overlay').classList.toggle('visible', open); $('#cartDrawer').setAttribute('aria-hidden', String(!open)); }
 function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
 function addToCart(id) { const product = products.find((item) => item.id === id); const existing = cart.find((item) => item.id === id); existing ? existing.quantity++ : cart.push({ ...product, quantity: 1 }); renderCart(); toggleCart(true); showToast(`${product.name} se ha anadido a tu bolsa`); }
 
@@ -87,13 +89,13 @@ $('#wishlistToggle').addEventListener('click', () => { activeCategory = 'all'; q
 const sideMenu = $('#sideMenu');
 const menuOverlay = $('#menuOverlay');
 const closeSideMenu = () => { sideMenu.classList.remove('open'); menuOverlay.classList.remove('visible'); sideMenu.setAttribute('aria-hidden', 'true'); $('#menuToggle').classList.remove('active'); $('#menuToggle').setAttribute('aria-expanded', 'false'); };
-$('#menuToggle').addEventListener('click', () => { const open = sideMenu.classList.toggle('open'); menuOverlay.classList.toggle('visible', open); sideMenu.setAttribute('aria-hidden', String(!open)); $('#menuToggle').classList.toggle('active', open); $('#menuToggle').setAttribute('aria-expanded', String(open)); });
+$('#menuToggle').addEventListener('click', () => { const open = !sideMenu.classList.contains('open'); if (open) closeAllPanels('menu'); sideMenu.classList.toggle('open', open); menuOverlay.classList.toggle('visible', open); sideMenu.setAttribute('aria-hidden', String(!open)); $('#menuToggle').classList.toggle('active', open); $('#menuToggle').setAttribute('aria-expanded', String(open)); });
 $('#closeMenu').addEventListener('click', closeSideMenu); menuOverlay.addEventListener('click', closeSideMenu);
 document.querySelectorAll('.side-menu a').forEach((link) => link.addEventListener('click', closeSideMenu));
 $('#menuAccount').addEventListener('click', () => { closeSideMenu(); $('#accountToggle').click(); });
 $('#menuFavorites').addEventListener('click', () => { closeSideMenu(); $('#wishlistToggle').click(); });
 document.querySelectorAll('[data-category-link]').forEach((card) => card.addEventListener('click', () => { activeCategory = card.dataset.categoryLink; document.querySelectorAll('#filterTabs button').forEach((tab) => tab.classList.toggle('active', tab.dataset.category === activeCategory)); renderProducts(); document.querySelector('#shop').scrollIntoView({ behavior: 'smooth' }); }));
-document.addEventListener('keydown', (event) => { if (event.key !== 'Escape') return; closeSideMenu(); document.querySelector('#cartDrawer').classList.remove('open'); document.querySelector('#overlay').classList.remove('visible'); document.querySelector('#checkoutModal').hidden = true; document.querySelector('.account-modal')?.setAttribute('hidden', ''); document.querySelector('.admin-access-modal')?.setAttribute('hidden', ''); document.querySelector('.profile-popover')?.classList.remove('visible'); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeAllPanels(); });
 $('#wishlistCount').textContent = wishlist.length;
 renderProducts();
 renderCart();
